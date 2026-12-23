@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youssef's Birthday Side Quest</title>
+<style>
+:root{--night:#10142f;--panel:#080a18;--ice:#b9c8ff;--pink:#ff79bd;--gold:#ffd36e;--mint:#80e0c1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#30366e,#11152e 60%,#090b19);color:#f7f3ff;font-family:"Courier New",monospace;min-height:100vh;padding:22px}
+.wrap{max-width:1050px;margin:auto}
+header{text-align:center;margin:8px 0 18px}
+h1{font-size:clamp(22px,4vw,34px);letter-spacing:2px;margin:0;color:#fff;text-shadow:3px 3px #6e4b9b}
+.sub{color:#c6caff;font-size:13px;margin-top:8px}
+.game{border:4px solid #e8e4ff;box-shadow:0 0 0 5px #30345d,0 18px 45px #0008;background:#171b3a}
+.scene{min-height:380px;position:relative;overflow:hidden;background:
+linear-gradient(180deg,transparent 0 62%,#a6b6ef 62% 64%,#d5dcff 64%),
+radial-gradient(ellipse at 50% 100%,#d8e0ff 0 25%,transparent 26%),
+linear-gradient(180deg,#20234f,#39427c 70%,#6673b0);padding:22px}
+
+.pixel-scene{padding:0;min-height:0;background:#171b3a;line-height:0}
+#pixelWorld{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.stars{position:absolute;inset:0;opacity:.75;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#bfcaff 1px,transparent 1.5px);background-size:43px 43px,71px 71px;background-position:4px 5px,22px 30px;pointer-events:none}
+.moon{position:absolute;right:9%;top:28px;width:66px;height:66px;border-radius:50%;background:#fff0bf;box-shadow:0 0 35px #ffe7a5}
+.trees{position:absolute;bottom:65px;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none;font-size:54px;filter:drop-shadow(3px 4px #24294e)}
+.path{position:absolute;bottom:0;left:20%;right:20%;height:110px;background:#d9dfff;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);opacity:.95}
+.characters{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(35px,12vw,150px);z-index:2}
+.char{text-align:center;min-width:95px;transition:transform .3s}
+.char.walk{animation:bob .32s infinite alternate}
+@keyframes bob{to{transform:translateY(-7px)}}
+.sprite{width:66px;height:86px;margin:auto;position:relative;image-rendering:pixelated}
+.sans .head{position:absolute;top:0;left:12px;width:43px;height:43px;background:#f5f4ef;border-radius:45% 45% 42% 42%;box-shadow:inset 0 -5px #c8c8d2}
+.sans .eye{position:absolute;top:16px;left:21px;width:8px;height:12px;background:#17172a;z-index:2}
+.sans .eye.two{left:39px}
+.sans .mouth{position:absolute;top:31px;left:24px;width:24px;height:7px;border-bottom:4px solid #24243a;z-index:3}
+.sans .body{position:absolute;top:40px;left:8px;width:52px;height:38px;background:#367ac4;border:4px solid #17264c;border-radius:12px 12px 4px 4px}
+.sans .shirt{position:absolute;top:42px;left:29px;width:13px;height:27px;background:#f4f0e7;z-index:2}
+.sans .leg{position:absolute;bottom:0;left:13px;width:16px;height:13px;background:#17172a;box-shadow:25px 0 #17172a}
+.youssef .head{position:absolute;top:5px;left:10px;width:47px;height:43px;background:#d89b6b;border:4px solid #241a24;border-radius:40% 45% 43% 40%;z-index:2}
+.youssef .hair{position:absolute;top:0;left:8px;width:51px;height:22px;background:#211923;border-radius:45% 45% 20% 20%;z-index:3;box-shadow:0 -5px #211923,7px -3px #211923,18px -5px #211923,29px -3px #211923}
+.youssef .glasses{position:absolute;top:19px;left:13px;width:20px;height:13px;border:3px solid #222033;z-index:4;box-shadow:21px 0 0 -1px #d89b6b,21px 0 0 2px #222033}
+.youssef .beard{position:absolute;top:34px;left:20px;width:30px;height:12px;border-bottom:6px solid #211923;border-radius:0 0 50% 50%;z-index:4}
+.youssef .body{position:absolute;top:45px;left:8px;width:53px;height:34px;background:#167e83;border:4px solid #14384c;border-radius:8px 8px 3px 3px}
+.youssef .leg{position:absolute;bottom:0;left:15px;width:14px;height:13px;background:#202033;box-shadow:23px 0 #202033}
+.name{font-size:11px;color:#fff;margin-top:7px;text-shadow:1px 2px #20234f}
+.dialogue{position:relative;z-index:4;background:#070916;border:3px solid #fff;padding:15px 17px;min-height:104px;max-width:720px;margin:0 auto 0;box-shadow:5px 5px #34345e}
+.speaker{color:var(--gold);font-weight:bold;font-size:13px;margin-bottom:8px}
+.line{font-size:15px;line-height:1.55;white-space:pre-wrap}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px;background:#11152f}
+button{font-family:inherit;font-weight:bold;cursor:pointer;border:2px solid #f4f0ff;background:#292e5a;color:#fff;padding:11px 16px;box-shadow:3px 3px #070916}
+button:hover{background:#484f8e;transform:translateY(-1px)}
+button.primary{background:#8b477d;border-color:#ffd3f0}
+button:disabled{opacity:.4;cursor:not-allowed}
+.progress{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#0b0d20}
+.dot{border:1px solid #858bbd;padding:6px 9px;font-size:11px;color:#bfc6f6}
+.dot.done{background:#284f55;color:#b4ffe6;border-color:#80e0c1}
+.editor{margin-top:20px;background:#171b38;border:2px solid #6f75a9;padding:18px}
+.editor h2{font-size:17px;margin:0 0 6px}
+.editor p{font-size:12px;color:#c4c9eb;line-height:1.5}
+.field{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:start;margin:10px 0}
+label{font-size:12px;color:#ffe1a0;padding-top:8px}
+input,textarea{width:100%;background:#090c20;color:#fff;border:1px solid #747ba9;padding:9px;font:13px "Courier New",monospace}
+textarea{min-height:58px;resize:vertical}
+.small{font-size:11px;color:#b8bee7}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.footer{text-align:center;color:#bfc4e8;font-size:11px;padding:15px}
+@media(max-width:600px){body{padding:10px}.scene{min-height:350px}.field{grid-template-columns:1fr;gap:4px}.characters{gap:30px}.line{font-size:13px}.trees{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>♥ YOUSSEF'S BIRTHDAY SIDE QUEST ♥</h1><div class="sub">A tiny adventure through Snowdin — guided by one very lazy skeleton.</div></header>
+<div class="game">
+  <div class="scene pixel-scene">
+    <canvas id="pixelWorld" width="320" height="180" aria-label="Pixel-art snowy game world"></canvas>
+  </div>
+  <div class="dialogue"><div class="speaker" id="speaker">SANS</div><div class="line" id="line">heya, kiddo. heard it's your birthday. got somewhere to be?</div></div>
+  <div class="controls">
+    <button id="backBtn" onclick="back()">← BACK</button>
+    <button class="primary" id="nextBtn" onclick="next()">CONTINUE ♥</button>
+    <button onclick="restart()">RESTART QUEST</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<div class="footer">made with ♥ for Youssef · no monsters were harmed in this side quest</div>
+</div>
+<script>
+const defaults=[
+{speaker:"SANS",text:"heya, kiddo. heard it's your birthday. got somewhere to be?",place:"Snowdin — The Beginning"},
+{speaker:"YOUSSEF",text:"uh... i was just looking around. what's this place?",place:"A Strange Guide"},
+{speaker:"SANS",text:"name's sans. i'm the tour guide. the pay is terrible, but the jokes are free.",place:"The First Clue"},
+{speaker:"SANS",text:"there are little surprises hidden around here. think you can find 'em?",place:"The Snowy Trail"},
+{speaker:"YOUSSEF",text:"i'm guessing there's a catch?",place:"A Suspicious Skeleton"},
+{speaker:"SANS",text:"heh. there's always a catch. follow the path and check that glowing chest.",place:"The Treasure Chest"},
+{speaker:"SANS",text:"well, look at that. a whole collection of reasons this human's pretty lucky.",place:"The Last Surprise"},
+{speaker:"SANS",text:"one last thing, kid. somebody wanted you to know you're loved. a lot.",place:"The Birthday Message"}
+];
+let scenes=JSON.parse(JSON.stringify(defaults));
+let index=0;
+
+const pc=document.getElementById('pixelWorld');
+const ctx=pc.getContext('2d');
+let tick=0;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function textPx(t,x,y,c='#fff',size=8){ctx.fillStyle=c;ctx.font=`${size}px monospace`;ctx.fillText(t,x,y);}
+function drawTree(x,y,scale=1){
+  rect(x+7*scale,y+23*scale,5*scale,12*scale,'#503b48');
+  rect(x+2*scale,y+12*scale,15*scale,12*scale,'#183e49');
+  rect(x+5*scale,y+5*scale,9*scale,12*scale,'#235c68');
+  rect(x+8*scale,y,4*scale,8*scale,'#a9c9ef');
+  rect(x+2*scale,y+12*scale,5*scale,3*scale,'#dce9ff');
+  rect(x+10*scale,y+5*scale,4*scale,3*scale,'#dce9ff');
+}
+function drawHeart(x,y,c='#ff79bd',scale=1){
+  ["01100110","11111111","11111111","01111110","00111100","00011000"].forEach((row,ry)=>{
+    [...row].forEach((v,rx)=>{if(v==='1')rect(x+rx*scale,y+ry*scale,scale,scale,c);});
+  });
+}
+function drawCat(x,y,fur='#29243c',accent='#f4d8e8'){
+  rect(x+4,y+5,15,12,fur);rect(x+4,y+1,5,7,fur);rect(x+14,y+1,5,7,fur);
+  rect(x+6,y+4,2,2,accent);rect(x+15,y+4,2,2,accent);
+  rect(x+7,y+9,2,2,'#fff1c8');rect(x+14,y+9,2,2,'#fff1c8');rect(x+11,y+12,2,2,'#f08eb9');
+  rect(x+5,y+17,14,9,fur);rect(x+16,y+20,7,4,fur);rect(x+21,y+17,4,5,fur);
+  rect(x+6,y+25,5,2,accent);rect(x+14,y+25,5,2,accent);
+}
+function drawSans(x,y){
+  rect(x+5,y+31,14,10,'#2868a6');rect(x+2,y+34,5,7,'#2868a6');rect(x+17,y+34,5,7,'#2868a6');
+  rect(x+7,y+40,4,5,'#17182a');rect(x+14,y+40,4,5,'#17182a');rect(x+5,y+44,7,2,'#e7e8ef');rect(x+13,y+44,7,2,'#e7e8ef');
+  rect(x+6,y+8,15,17,'#f0f0ec');rect(x+4,y+12,2,8,'#f0f0ec');rect(x+21,y+12,2,8,'#f0f0ec');
+  rect(x+8,y+14,4,5,'#111321');rect(x+16,y+14,4,5,'#111321');rect(x+9,y+22,10,2,'#222235');rect(x+11,y+24,2,2,'#222235');rect(x+15,y+24,2,2,'#222235');
+}
+function drawYoussef(x,y){
+  rect(x+5,y+31,17,11,'#087d83');rect(x+2,y+34,5,7,'#087d83');rect(x+20,y+34,5,7,'#087d83');
+  rect(x+8,y+41,4,5,'#202033');rect(x+17,y+41,4,5,'#202033');rect(x+6,y+45,7,2,'#ececf3');rect(x+16,y+45,7,2,'#ececf3');
+  rect(x+7,y+10,16,17,'#c98c64');rect(x+5,y+12,3,10,'#c98c64');rect(x+22,y+13,3,8,'#c98c64');
+  [[7,7],[10,4],[14,3],[18,4],[22,7],[5,11],[9,9],[14,8],[19,9],[23,11]].forEach(([a,b])=>rect(x+a,y+b,5,5,'#241b24'));
+  rect(x+8,y+15,6,4,'#222033');rect(x+16,y+15,6,4,'#222033');rect(x+14,y+16,2,2,'#222033');
+  rect(x+10,y+23,11,3,'#34232a');rect(x+12,y+25,7,2,'#34232a');
+}
+function drawPixelWorld(){
+  tick++;
+  rect(0,0,320,180,'#252a60');
+  for(let i=0;i<42;i++){let x=(i*73+17)%320,y=(i*37+tick%24)%105;rect(x,y,1,1,i%3?'#dce6ff':'#fff2c6');}
+  rect(0,120,320,60,'#c5d3f4');rect(0,132,320,48,'#e2e8ff');
+  rect(0,112,55,12,'#9aaee0');rect(40,104,55,18,'#aabbe8');rect(235,108,85,17,'#9aaddf');
+  drawTree(8,62,1.3);drawTree(42,82,.8);drawTree(270,58,1.5);drawTree(235,88,.9);drawTree(300,103,.7);
+  drawCat(72,121,'#383044','#f7d8e9');drawCat(286,137,'#d7d9e8','#fff0c7');
+  drawHeart(88,91,'#ff79bd');drawHeart(197,72,'#ff8fc7');
+  if(index>=5)drawHeart(240,102,'#ff5fae',2);
+  if(tick%36<18)drawHeart(120,65,'#ffb3d8');
+  rect(112,132,96,48,'#e9eaff');rect(128,119,65,28,'#e9eaff');rect(144,105,34,23,'#e9eaff');
+  rect(20,73,42,28,'#68485b');rect(16,69,50,7,'#352747');rect(24,62,34,12,'#47324f');
+  rect(27,80,9,9,'#ffcf75');rect(46,80,9,9,'#ffcf75');rect(38,88,8,13,'#392b49');
+  rect(252,126,30,18,'#744329');rect(249,121,36,7,'#b87938');rect(255,124,24,4,'#f0bb59');rect(265,131,5,5,'#ffe58b');
+  if(index>=5){rect(247,115,43,2,'#ffe58b');rect(244,110,2,2,'#ffe58b');rect(291,112,2,2,'#ffe58b');}
+  if(index<5){rect(210,95,28,19,'#343b71');rect(212,97,24,14,'#151a37');textPx('?',220,108,'#ffe48a',10);}
+  else{rect(210,95,28,19,'#4c3c65');rect(212,97,24,14,'#1a1835');textPx('!',220,108,'#ff8ac5',10);}
+  let sx=index<3?112:index<6?183:226, yx=index<3?153:index<6?210:232;
+  let bob=(index===2||index===5)?(tick%16<8?-2:0):0;
+  drawSans(sx,82+bob);drawYoussef(yx,82+(index===1||index===3?(tick%16<8?-2:0):0));
+  if(tick%20<10){rect(91,111,2,2,'#fff');rect(293,85,2,2,'#fff');}
+}
+function pixelLoop(){drawPixelWorld();requestAnimationFrame(pixelLoop);}
+pixelLoop();
+
+const FINAL_BIRTHDAY_MESSAGE = 'happy birthday, my youssef.\nI fall in love with you more and more everyday.\nYou are forever my biggest blessing.\n\nForever yours,manontak';
+function render(){
+ const s=scenes[index];document.getElementById('speaker').textContent=s.speaker;document.getElementById('line').textContent=s.text;
+ document.getElementById('backBtn').disabled=index===0;
+ document.getElementById('nextBtn').textContent=index===scenes.length-1?'OPEN THE TREASURE ♥':'CONTINUE ♥';
+ document.getElementById('progress').innerHTML=scenes.map((x,i)=>`<span class="dot ${i<=index?'done':''}">${i+1}. ${x.place}</span>`).join('');
+}
+function next(){
+ if(index<scenes.length-1){index++;render();}
+ else{
+  const msg=FINAL_BIRTHDAY_MESSAGE;
+  document.getElementById('speaker').textContent='♥ THE TREASURE ♥';
+  document.getElementById('line').textContent=msg;
+  document.getElementById('nextBtn').textContent='PLAY AGAIN';
+  document.getElementById('nextBtn').onclick=restart;
+ }
+}
+function back(){if(index>0){index--;render();}}
+function restart(){index=0;document.getElementById('nextBtn').onclick=next;render();}
+render();
+</script>
+</body>
+</html>
